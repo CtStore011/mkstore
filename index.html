@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base target="_self">
+    <title>MK Store POA - Estilo e Atitude</title>
+    <meta name="description" content="A MK Store POA é o destino certo para quem busca roupas estilosas, modernas e de qualidade. Entregamos peças que elevam seu visual e representam atitude dentro e fora das ruas.">
+    
+    <!-- AOS para Animações -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Swiper para Slider -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;550;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+        :root {
+            --background: #2a2a2a; 
+            --foreground: #ffffff; 
+            --primary: #edcf0c; 
+            --primary-foreground: #1a1a1a;
+            --secondary: #333333;
+            --accent: #0ea5e9; 
+            --muted: #3d3d3d;
+            --muted-foreground: #eeeeee;
+            --border: rgba(255, 255, 255, 0.2); 
+            --radius: 0.75rem;
+            --font-heading: 'Poppins', system-ui, sans-serif; 
+            --font-body: 'Inter', system-ui, sans-serif;
+            --card-bg: rgba(0,0,0,0.7);
+        }
+
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body { font-family: var(--font-body); color: var(--foreground); background-color: var(--background); line-height: 1.6; }
+
+        .bg-fixed { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://qrtsscriyntbelxxduiq.supabase.co/storage/v1/object/public/ranger-images/96a4a95f-cc00-4239-8af8-f99483647ba6/1768359746885-i4vucq.jfif'); background-repeat: no-repeat; background-position: center; background-size: cover; z-index: -1; }
+
+        .container { width: 100%; max-width: 1400px; margin: 0 auto; padding: 0 clamp(1rem, 5vw, 3rem); }
+
+        .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.9rem 2rem; border-radius: var(--radius); font-weight: 600; cursor: pointer; transition: 0.3s; text-decoration: none; border: none; }
+        .btn-primary { background: var(--primary); color: #000; }
+        .btn-primary:hover { transform: scale(1.05); }
+
+        /* HEADER */
+        .header { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; height: 90px; display: flex; align-items: center; background: rgba(0,0,0,0.95); border-bottom: 2px solid var(--primary); backdrop-filter: blur(15px); }
+        .navbar { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+        
+        .logo { font-size: 1.8rem; font-weight: 800; color: #fff; text-decoration: none; letter-spacing: -1px; display: flex; align-items: center; text-transform: uppercase; }
+        .logo span { color: var(--primary); margin-left: 5px; }
+        
+        .nav-links { display: flex; list-style: none; gap: 1.5rem; align-items: center; }
+        .nav-links a { color: #fff; text-decoration: none; font-weight: 600; transition: 0.3s; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0; background-color: var(--primary); transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* CART BUTTON */
+        .cart-header-btn { background: var(--primary); color: #000; border: none; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; margin-left:1rem; transition: 0.3s; }
+        .cart-header-btn:hover { transform: scale(1.1); }
+        .cart-badge { position: absolute; top: -5px; right: -5px; background: #ff4444; color: white; font-size: 0.7rem; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+
+        .menu-btn { background: transparent; border: none; cursor: pointer; display: none; padding: 10px; border-radius: 5px; border: 1px solid var(--primary); margin-left:10px; }
+        .hamburger-icon { width: 25px; height: 3px; background: var(--primary); position: relative; display: block; }
+        .hamburger-icon:before, .hamburger-icon:after { content: ''; width: 25px; height: 3px; background: var(--primary); position: absolute; left: 0; transition: 0.3s; }
+        .hamburger-icon:before { top: -8px; }
+        .hamburger-icon:after { bottom: -8px; }
+        
+        section { padding: 10rem 0 4rem 0; scroll-margin-top: 90px; }
+        h2 { font-size: clamp(2rem, 5vw, 3.5rem); text-align: center; margin-bottom: 3rem; font-family: var(--font-heading); text-transform: uppercase; }
+
+        /* PORTFOLIO CENTRALIZADO */
+        .portfolio-section { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        .portfolio-content { background: rgba(0,0,0,0.6); padding: clamp(2rem, 5vw, 4rem); border-radius: var(--radius); border: 1px solid var(--border); width: 100%; max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+        .portfolio-header { margin-bottom: 2.5rem; max-width: 700px; }
+        .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; width: 100%; justify-content: center; }
+        .portfolio-grid img { width: 100%; height: 300px; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--border); transition: 0.3s; }
+        .portfolio-grid img:hover { transform: translateY(-5px); border-color: var(--primary); }
+
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; }
+        .product-card { background: var(--card-bg); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); transition: 0.3s; }
+        .product-img { width: 100%; height: 350px; object-fit: cover; }
+        .product-info { padding: 1.5rem; text-align: center; }
+        .product-price { color: var(--primary); font-size: 1.25rem; font-weight: 700; margin: 0.5rem 0; }
+
+        /* CART MODAL */
+        #cart-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 2000; display: none; justify-content: flex-end; }
+        .cart-sidebar { width: 100%; max-width: 400px; background: #1a1a1a; height: 100%; padding: 2rem; display: flex; flex-direction: column; border-left: 2px solid var(--primary); }
+        .cart-title { color: var(--primary); font-size: 1.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid #333; padding-bottom: 1rem; display: flex; justify-content: space-between; }
+        .cart-items { flex: 1; overflow-y: auto; }
+        .cart-item { display: flex; gap: 1rem; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #333; align-items: center; }
+        .cart-item img { width: 60px; height: 60px; object-fit: cover; border-radius: 5px; }
+        .cart-item-info { flex: 1; }
+        .cart-total { margin-top: 1rem; padding-top: 1rem; border-top: 2px solid var(--primary); font-size: 1.2rem; font-weight: 700; display: flex; justify-content: space-between; }
+
+        /* GALERIA & LIGHTBOX */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+        .gallery-item { position: relative; aspect-ratio: 4/3; overflow: hidden; border-radius: 1rem; cursor: pointer; border: 1px solid var(--border); }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+        .gallery-item:hover img { transform: scale(1.05); }
+        .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.95); display: none; align-items: center; justify-content: center; z-index: 9999; }
+        .lightbox.active { display: flex; }
+        .lightbox-close { position: absolute; top: 2rem; right: 2rem; font-size: 2rem; color: #fff; cursor: pointer; }
+        #lightbox-img { max-width: 90%; max-height: 90%; object-fit: contain; }
+
+        .sobre-img-container { width: 100%; height: clamp(300px, 60vh, 500px); border-radius: var(--radius); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .sobre-img-container img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        #admin-panel { position: fixed; inset: 0; background: #0a0a0a; z-index: 10000; display: none; color: #fff; }
+        .admin-sidebar { width: 260px; height: 100vh; background: #111; padding: 2rem; border-right: 1px solid #333; flex-shrink: 0; }
+        .admin-main { flex: 1; padding: 3rem; overflow-y: auto; background: #0a0a0a; }
+        .admin-nav-btn { width: 100%; text-align: left; padding: 1rem; background: none; border: none; color: #999; cursor: pointer; border-radius: 0.5rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 10px; }
+        .admin-nav-btn.active { background: var(--primary); color: #000; }
+        .admin-table { width: 100%; border-collapse: collapse; margin-top: 2rem; }
+        .admin-table th, .admin-table td { padding: 1rem; border-bottom: 1px solid #333; text-align: left; }
+        .form-admin { background: #1a1a1a; padding: 2rem; border-radius: 1rem; max-width: 600px; margin-bottom: 2rem; border:1px solid #333; }
+        .form-admin input, .form-admin textarea { width: 100%; padding: 0.8rem; margin-bottom: 1rem; background: #222; border: 1px solid #333; color: #fff; border-radius: 0.5rem; }
+        
+        #login-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 10001; display: none; align-items: center; justify-content: center; }
+        .login-card { background: #1a1a1a; padding: 2.5rem; border-radius: 1rem; width: 90%; max-width: 400px; border: 1px solid var(--primary); }
+
+        .service-card { background: var(--card-bg); padding: 2rem; border-radius: var(--radius); border: 1px solid var(--border); text-align: center; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+
+        .whatsapp-float { position: fixed; bottom: 25px; right: 25px; background: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 1001; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+
+        .file-upload-container { margin-bottom: 1.5rem; }
+        input[type="file"] { background: #222; padding: 0.5rem; border: 1px dashed #444; width: 100%; color: #888; border-radius: 0.5rem; cursor: pointer; }
+        .preview-img-admin { width: 80px; height: 80px; object-fit: cover; border-radius: 8px; margin-top: 10px; display: none; border: 1px solid var(--primary); }
+
+        @media (max-width: 1100px) {
+            .nav-links { display: none; }
+            .menu-btn { display: flex; }
+            #menuCategorias { display: none; position: fixed; top: 90px; left: 0; width: 100%; background: rgba(0,0,0,0.98); flex-direction: column; padding: 2rem 0; border-bottom: 3px solid var(--primary); list-style: none; z-index: 999; text-align: center; gap: 1.5rem; }
+            #menuCategorias.active { display: flex; }
+            #menuCategorias a { color: white; text-decoration: none; font-size: 1.2rem; font-weight: 700; text-transform: uppercase; }
+            .portfolio-grid { grid-template-columns: 1fr; }
+            .portfolio-grid img { height: 250px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-fixed"></div>
+
+    <div id="site-publico">
+        <header class="header">
+            <nav class="navbar container">
+                <a href="#home" class="logo">MK <span>Store</span></a>
+                
+                <div style="display: flex; align-items: center;">
+                    <ul class="nav-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#produtos">Produtos</a></li>
+                        <li><a href="#sobre">Sobre</a></li>
+                        <li><a href="#portfolio">Portfólio</a></li>
+                        <li><a href="#servicos">Serviços</a></li>
+                        <li><a href="#galeria">Galeria</a></li>
+                        <li><a href="#depoimentos">Feedbacks</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#contact">Contato</a></li>
+                    </ul>
+
+                    <button class="cart-header-btn" onclick="toggleCart()">
+                        <svg width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l1.313 7h8.17l1.313-7H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+                        </svg>
+                        <span class="cart-badge" id="cart-count">0</span>
+                    </button>
+
+                    <button class="menu-btn" onclick="toggleMobileMenu()">
+                        <span class="hamburger-icon"></span>
+                    </button>
+                </div>
+            </nav>
+            
+            <ul id="menuCategorias">
+                <li><a href="#home" onclick="toggleMobileMenu()">Home</a></li>
+                <li><a href="#produtos" onclick="toggleMobileMenu()">Produtos</a></li>
+                <li><a href="#sobre" onclick="toggleMobileMenu()">Sobre</a></li>
+                <li><a href="#portfolio" onclick="toggleMobileMenu()">Portfólio</a></li>
+                <li><a href="#servicos" onclick="toggleMobileMenu()">Serviços</a></li>
+                <li><a href="#galeria" onclick="toggleMobileMenu()">Galeria</a></li>
+                <li><a href="#depoimentos" onclick="toggleMobileMenu()">Feedbacks</a></li>
+                <li><a href="#faq" onclick="toggleMobileMenu()">FAQ</a></li>
+                <li><a href="#contact" onclick="toggleMobileMenu()">Contato</a></li>
+            </ul>
+        </header>
+
+        <!-- CART MODAL -->
+        <div id="cart-modal">
+            <div class="cart-sidebar">
+                <div class="cart-title">
+                    <span>Meu Carrinho</span>
+                    <button onclick="toggleCart()" style="background:none; border:none; color:#fff; font-size:1.5rem; cursor:pointer;">&times;</button>
+                </div>
+                <div class="cart-items" id="cart-items-list"></div>
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cart-total-value">R$ 0,00</span>
+                </div>
+                <button class="btn btn-primary" style="width:100%; margin-top:1.5rem;" onclick="checkoutWhatsApp()">Finalizar no WhatsApp</button>
+            </div>
+        </div>
+
+        <section id="home" class="hero" style="min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center;">
+            <div class="container" data-aos="fade-up">
+                <h1 id="hero-title" style="font-size: clamp(2.5rem, 8vw, 5rem); margin-bottom: 1rem;">Eleve seu estilo.</h1>
+                <p id="hero-desc" style="max-width: 700px; margin: 2rem auto; font-size: 1.2rem;">Streetwear premium em Porto Alegre.</p>
+                <a href="#produtos" class="btn btn-primary">Ver Produtos</a>
+            </div>
+        </section>
+
+        <section id="sobre" class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 4rem; align-items: center;">
+                <div class="sobre-img-container">
+                    <img src="https://qrtsscriyntbelxxduiq.supabase.co/storage/v1/object/public/ranger-images/96a4a95f-cc00-4239-8af8-f99483647ba6/1768368609163-hod6tx.jfif" alt="Sobre Nós" loading="lazy">
+                </div>
+                <div>
+                    <h2 style="text-align: left; margin-bottom: 1.5rem;">Sobre Nós</h2>
+                    <p id="about-text">A MK Store POA nasceu da paixão pela cultura urbana.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolio" class="container portfolio-section">
+            <div class="portfolio-content" data-aos="fade-up">
+                <div class="portfolio-header">
+                    <h2>Nosso Portfólio</h2>
+                    <p>Confira os ensaios exclusivos MK Store. Peças que definem o lifestyle urbano com autenticidade e design premium através das lentes dos nossos criativos.</p>
+                </div>
+                <div class="portfolio-grid">
+                    <img src="https://qrtsscriyntbelxxduiq.supabase.co/storage/v1/object/public/ranger-images/96a4a95f-cc00-4239-8af8-f99483647ba6/1768372819661-ixfre9.jfif" alt="Portfólio 1" loading="lazy">
+                    <img src="https://qrtsscriyntbelxxduiq.supabase.co/storage/v1/object/public/ranger-images/96a4a95f-cc00-4239-8af8-f99483647ba6/1768372819661-ixfre9.jfif" alt="Portfólio 2" loading="lazy">
+                    <img src="https://qrtsscriyntbelxxduiq.supabase.co/storage/v1/object/public/ranger-images/96a4a95f-cc00-4239-8af8-f99483647ba6/1768372819661-ixfre9.jfif" alt="Portfólio 3" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <section id="servicos" class="container">
+            <h2>Nossos Serviços</h2>
+            <div class="services-grid">
+                <div class="service-card"><h3>Personal Stylist</h3><p>Consultoria técnica de looks.</p></div>
+                <div class="service-card"><h3>Entrega Motoboy</h3><p>POA e região em até 2 horas.</p></div>
+                <div class="service-card"><h3>Peças Custom</h3><p>Ajustes exclusivos na loja física.</p></div>
+            </div>
+        </section>
+
+        <section id="produtos" class="container">
+            <h2 data-aos="fade-up">Produtos em Destaque</h2>
+            <div class="products-grid" id="main-products-list"></div>
+        </section>
+
+        <section id="galeria" class="container">
+            <h2>Galeria</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?w=800" alt="MK Style 1">
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800" alt="MK Style 2">
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1529139572175-308ec2746509?w=800" alt="MK Style 3">
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800" alt="MK Style 4">
+                </div>
+            </div>
+        </section>
+
+        <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+            <span class="lightbox-close">×</span>
+            <img id="lightbox-img" src="" alt="Ampliação">
+        </div>
+
+        <section id="depoimentos" class="container">
+            <h2>Feedbacks</h2>
+            <div class="services-grid">
+                <div class="service-card"><p>"Melhores peças de POA!"</p><strong>- Ricardo S.</strong></div>
+                <div class="service-card"><p>"Entrega muito rápida, nota 10."</p><strong>- Amanda L.</strong></div>
+            </div>
+        </section>
+
+        <section id="faq" class="container">
+            <h2>FAQ</h2>
+            <div style="max-width: 800px; margin: 0 auto; background: var(--card-bg); padding: 2rem; border-radius: 1rem;">
+                <details style="margin-bottom: 1rem; border-bottom: 1px solid #333; padding: 10px;">
+                    <summary style="cursor: pointer; font-weight: 600;">Qual o prazo de entrega?</summary>
+                    <p style="padding-top: 10px;">Para Porto Alegre, entregamos em até 24h via motoboy.</p>
+                </details>
+                <details style="padding: 10px;">
+                    <summary style="cursor: pointer; font-weight: 600;">Aceitam troca?</summary>
+                    <p style="padding-top: 10px;">Sim, trocas em até 7 dias com etiqueta e sem uso.</p>
+                </details>
+            </div>
+        </section>
+
+        <section id="contact" class="container">
+            <h2 data-aos="fade-up">Contato</h2>
+            <div style="text-align: center;">
+                <p>📍 Porto Alegre - RS | 📞 (51) 98765-4321</p>
+                <a href="https://wa.me/5551987654321" class="btn btn-primary" style="margin-top: 2rem;">Chamar no WhatsApp</a>
+            </div>
+        </section>
+
+        <footer style="padding: 4rem 1rem; text-align: center; background: #000; border-top: 1px solid #222;">
+            <p>&copy; 2024 MK Store POA. Todos os direitos reservados.</p>
+            <button onclick="document.getElementById('login-modal').style.display='flex'" style="opacity: 0.3; background: none; border: none; color: white; cursor: pointer; margin-top: 2rem; font-size: 12px;">Painel Administrativo</button>
+        </footer>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div id="admin-panel">
+        <div style="display:flex; height: 100vh;">
+            <aside class="admin-sidebar">
+                <h2 style="color:var(--primary); margin-bottom: 2.5rem;">MK Admin</h2>
+                <button class="admin-nav-btn active" id="btn-tab-products" onclick="switchAdminTab('products')">📦 <span>Catálogo</span></button>
+                <button class="admin-nav-btn" id="btn-tab-settings" onclick="switchAdminTab('settings')">⚙️ <span>Editar Site</span></button>
+                <button class="admin-nav-btn" style="color:#ef4444; margin-top: 5rem;" onclick="logout()">🚪 <span>Sair</span></button>
+            </aside>
+            <main class="admin-main">
+                <div id="tab-products">
+                    <div class="form-admin">
+                        <h4 id="form-title">Adicionar Produto</h4>
+                        <input type="hidden" id="edit-id">
+                        <input type="text" id="prod-name" placeholder="Nome">
+                        <input type="number" id="prod-price" placeholder="Preço">
+                        <input type="file" id="prod-file" accept="image/*" onchange="handleFileSelect(event)">
+                        <img id="admin-preview" class="preview-img-admin" src="">
+                        <input type="hidden" id="prod-img">
+                        <button class="btn btn-primary" id="save-btn" onclick="saveProduct()">Salvar</button>
+                    </div>
+                    <table class="admin-table">
+                        <thead><tr><th>Foto</th><th>Nome</th><th>Ações</th></tr></thead>
+                        <tbody id="admin-products-list"></tbody>
+                    </table>
+                </div>
+                <div id="tab-settings" style="display:none;">
+                    <div class="form-admin">
+                        <label>Título:</label><input type="text" id="conf-hero-title">
+                        <label>Descrição:</label><textarea id="conf-hero-desc" rows="3"></textarea>
+                        <button class="btn btn-primary" onclick="saveSettings()">Aplicar</button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="login-modal">
+        <div class="login-card">
+            <h3 style="margin-bottom:1.5rem; text-align:center;">Acesso MK Admin</h3>
+            <input type="text" id="adm-user" placeholder="Usuário">
+            <input type="password" id="adm-pass" placeholder="Senha">
+            <button onclick="handleLogin()" class="btn btn-primary" style="width:100%">Entrar</button>
+            <button onclick="document.getElementById('login-modal').style.display='none'" style="width:100%; margin-top:1rem; color:#666; background:none; border:none;">Voltar</button>
+        </div>
+    </div>
+
+    <a href="https://wa.me/5551987654321" class="whatsapp-float">
+        <svg width="30" height="30" fill="currentColor" viewBox="0 0 16 16"><path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326z"/></svg>
+    </a>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+
+        // Navegação Suave e tratamento de links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 90, // ajuste para o header fixo
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        function toggleMobileMenu() { document.getElementById('menuCategorias').classList.toggle('active'); }
+        function toggleCart() { 
+            const m = document.getElementById('cart-modal');
+            m.style.display = m.style.display === 'flex' ? 'none' : 'flex';
+            renderCart();
+        }
+
+        let cart = JSON.parse(localStorage.getItem('mk_cart')) || [];
+        let products = JSON.parse(localStorage.getItem('mk_products')) || [
+            { id: 1, name: 'Camiseta Oversized MK Black', price: 99.90, img: 'https://qrtsscriyntbelxxduiq.supabase.co/storage/v1/object/public/ranger-images/96a4a95f-cc00-4239-8af8-f99483647ba6/1768369344757-34d46c.png' },
+            { id: 2, name: 'Street Hoodie Charcoal', price: 189.90, img: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600' },
+            { id: 3, name: 'Calça Cargo Tech', price: 159.90, img: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=600' }
+        ];
+
+        let settings = JSON.parse(localStorage.getItem('mk_settings')) || {
+            heroTitle: 'Eleve seu estilo.<br><span style="color:var(--primary)">Mostre sua atitude.</span>',
+            heroDesc: 'Curadoria exclusiva em Porto Alegre para quem domina as ruas com autenticidade.',
+            aboutText: 'A MK Store POA nasceu da paixão pela cultura urbana. No coração de Poa, entregamos mais que roupas, entregamos conceito.'
+        };
+
+        function updateCartBadge() { 
+            const countBtn = document.getElementById('cart-count');
+            if(countBtn) countBtn.innerText = cart.reduce((a, b) => a + b.quantity, 0); 
+        }
+
+        function addToCart(pId) {
+            const p = products.find(i => i.id === pId);
+            const ex = cart.find(i => i.id === pId);
+            if(ex) ex.quantity++; else cart.push({...p, quantity: 1});
+            localStorage.setItem('mk_cart', JSON.stringify(cart));
+            updateCartBadge();
+        }
+
+        function removeFromCart(pId) {
+            cart = cart.filter(i => i.id !== pId);
+            localStorage.setItem('mk_cart', JSON.stringify(cart));
+            updateCartBadge();
+            renderCart();
+        }
+
+        function renderCart() {
+            const list = document.getElementById('cart-items-list');
+            if(!list) return;
+            list.innerHTML = cart.map(i => `
+                <div class="cart-item">
+                    <img src="${i.img}">
+                    <div class="cart-item-info">
+                        <div>${i.name}</div>
+                        <div style="color:var(--primary)">${i.quantity}x R$ ${i.price.toFixed(2)}</div>
+                    </div>
+                    <button onclick="removeFromCart(${i.id})" style="background:none; border:none; color:#ff4444; font-size:1.2rem; cursor:pointer;">&times;</button>
+                </div>
+            `).join('');
+            document.getElementById('cart-total-value').innerText = 'R$ ' + cart.reduce((a, b) => a + (b.price * b.quantity), 0).toFixed(2);
+        }
+
+        function checkoutWhatsApp() {
+            if(cart.length === 0) return alert('Seu carrinho está vazio.');
+            let msg = "*Pedido MK Store POA*:\n" + cart.map(i => `- ${i.name} (${i.quantity}x)`).join('\n');
+            window.open(`https://wa.me/5551987654321?text=${encodeURIComponent(msg)}`);
+        }
+
+        function handleFileSelect(e) {
+            const f = e.target.files[0];
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                document.getElementById('prod-img').value = ev.target.result;
+                const p = document.getElementById('admin-preview');
+                p.src = ev.target.result; p.style.display = 'block';
+            };
+            if(f) reader.readAsDataURL(f);
+        }
+
+        function renderProducts() {
+            const g = document.getElementById('main-products-list');
+            const a = document.getElementById('admin-products-list');
+            if(g) g.innerHTML = products.map(p => `
+                <div class="product-card">
+                    <img src="${p.img}" class="product-img" alt="${p.name}">
+                    <div class="product-info">
+                        <h3>${p.name}</h3>
+                        <p class="product-price">R$ ${parseFloat(p.price).toFixed(2)}</p>
+                        <button onclick="addToCart(${p.id})" class="btn btn-primary" style="width:100%">Comprar</button>
+                    </div>
+                </div>`).join('');
+            if(a) a.innerHTML = products.map(p => `
+                <tr>
+                    <td><img src="${p.img}" style="width:30px; height:30px; object-fit:cover;"></td>
+                    <td>${p.name}</td>
+                    <td><button onclick="deleteProduct(${p.id})" style="background:#ff4444; color:white; border:none; padding:5px 10px; border-radius:4px; cursor:pointer;">Excluir</button></td>
+                </tr>`).join('');
+            localStorage.setItem('mk_products', JSON.stringify(products));
+        }
+
+        function saveProduct() {
+            const n = document.getElementById('prod-name').value;
+            const p = document.getElementById('prod-price').value;
+            const i = document.getElementById('prod-img').value;
+            if(!n || !p || !i) return alert('Preencha todos os campos!');
+            products.push({id: Date.now(), name: n, price: parseFloat(p), img: i});
+            renderProducts();
+            document.getElementById('prod-name').value = '';
+            document.getElementById('prod-price').value = '';
+            document.getElementById('prod-img').value = '';
+            document.getElementById('admin-preview').style.display = 'none';
+        }
+
+        function deleteProduct(id) { 
+            products = products.filter(p=>p.id!==id); 
+            renderProducts(); 
+        }
+
+        function handleLogin() {
+            if(document.getElementById('adm-user').value === 'mkstore' && document.getElementById('adm-pass').value === 'mkstore') {
+                sessionStorage.setItem('mk_auth', 'true');
+                location.reload();
+            } else {
+                alert('Credenciais inválidas.')
+            }
+        }
+
+        function logout() { sessionStorage.removeItem('mk_auth'); location.reload(); }
+
+        function switchAdminTab(t) {
+            document.getElementById('tab-products').style.display = t==='products'?'block':'none';
+            document.getElementById('tab-settings').style.display = t==='settings'?'block':'none';
+            document.querySelectorAll('.admin-nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(`btn-tab-${t}`).classList.add('active');
+        }
+
+        function openLightbox(el) { document.getElementById('lightbox-img').src = el.querySelector('img').src; document.getElementById('lightbox').classList.add('active'); }
+        function closeLightbox() { document.getElementById('lightbox').classList.remove('active'); }
+
+        // Inicialização
+        document.getElementById('hero-title').innerHTML = settings.heroTitle;
+        document.getElementById('about-text').innerText = settings.aboutText;
+        renderProducts();
+        updateCartBadge();
+        if(sessionStorage.getItem('mk_auth') === 'true') {
+            document.getElementById('site-publico').style.display = 'none';
+            document.getElementById('admin-panel').style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
